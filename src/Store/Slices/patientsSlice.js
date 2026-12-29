@@ -15,6 +15,9 @@ const patientsSlice = createSlice({
   name: 'patients',
   initialState,
   reducers: {
+    setLoading(state, action) {
+      state.loading = action.payload
+    },
     addPatient: {
       reducer(state, action) {
         state.patients.push(action.payload)
@@ -46,12 +49,18 @@ const patientsSlice = createSlice({
   },
 })
 
-export const { addPatient, deletePatient, updatePatient, dischargePatient } = patientsSlice.actions
+export const {
+  addPatient,
+  deletePatient,
+  updatePatient,
+  dischargePatient,
+  setLoading,
+} = patientsSlice.actions
 
-// Селекторы
 export const selectAllPatients = state => state.patients.patients
+export const selectPatientsCount = state => state.patients.patients.length
 export const selectPatientsByWard = (state, ward) =>
   state.patients.patients.filter(p => p.ward === ward)
-export const selectPatientsCount = state => state.patients.patients.length
+export const selectPatientsLoading = state => state.patients.loading
 
 export default patientsSlice.reducer
