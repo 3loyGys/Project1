@@ -18,6 +18,7 @@ import { selectUser, logout } from '../store/slices/authSlice'
 import LoadingScreen from '../components/LoadingScreen'
 import BasicPatientsTable from '../components/BasicPatientsTable'
 import CustomPatientsTable from '../components/CustomPatientsTable'
+import ThemeToggle from '../components/ThemeToggle'
 
 function SecondPage() {
   const patients = useSelector(selectAllPatients)
@@ -161,6 +162,8 @@ function SecondPage() {
               Врач: {user.username}
             </Typography>
           )}
+
+          <ThemeToggle />
 
           <Button
             variant="contained"

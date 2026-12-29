@@ -6,6 +6,7 @@ import {
 } from '@mui/material'
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital'
 import { login } from '../store/slices/authSlice'
+import ThemeToggle from '../components/ThemeToggle'
 
 function HomePage() {
   const [username, setUsername] = useState('')
@@ -50,11 +51,22 @@ function HomePage() {
   return (
     <Container maxWidth="sm" sx={{ mt: 6 }}>
       <Paper elevation={3} sx={{ p: 4 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <LocalHospitalIcon color="primary" fontSize="large" />
-          <Typography variant="h4" component="h1">
-            Учёт больных
-          </Typography>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            mb: 2,
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <LocalHospitalIcon color="primary" fontSize="large" />
+            <Typography variant="h4" component="h1">
+              Учёт больных
+            </Typography>
+          </Box>
+
+          <ThemeToggle />
         </Box>
 
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>

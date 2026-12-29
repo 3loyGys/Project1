@@ -1,28 +1,44 @@
-import { StrictMode } from 'react'
+import { StrictMode, useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { Provider } from 'react-redux'
+import { Provider, useSelector } from 'react-redux'
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material'
 import { store } from './store/store.js'
+import { selectThemeMode } from './store/slices/uiSlice'
 import './index.css'
 import App from './App.jsx'
 
-const theme = createTheme({
-  palette: {
-    primary: { main: '#1976d2' },
-    secondary: { main: '#aa3bff' },
-  },
-})
+function ThemeRoot({ children }) {
+  const mode = useSelector(selectThemeMode)
+
+  const theme = useMemo(
+    () =>
+      createTheme({
+        palette: {
+          mode,
+          primary: { main: '#1976d2' },
+          secondary: { main: '#aa3bff' },
+        },
+      }),
+    [mode],
+  )
+
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      {children}
+    </ThemeProvider>
+  )
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
+      <ThemeRoot>
         <BrowserRouter>
           <App />
         </BrowserRouter>
-      </ThemeProvider>
+      </ThemeRoot>
     </Provider>
   </StrictMode>,
 )
